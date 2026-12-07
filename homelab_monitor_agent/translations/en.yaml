@@ -1,0 +1,10 @@
+configuration:
+  token:
+    name: Token
+    description: Per-host token issued by Homelab Monitor.
+  host_id:
+    name: Host ID
+    description: ID of the HA OS host registered in Homelab Monitor.
+  worker_url:
+    name: Worker URL
+    description: Base HTTPS URL of the Homelab Monitor Worker.
