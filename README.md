@@ -1,9 +1,8 @@
 # Homelab Monitor add-on for Home Assistant OS
 
-Runs the Homelab Monitor agent on Home Assistant OS. It is monitoring only: it
-reports host metrics, the host journal, Home Assistant, OS and Supervisor
+Runs the Homelab Monitor agent on Home Assistant OS. It reports host metrics, the host journal, Home Assistant, OS and Supervisor
 versions, and the Docker containers (including add-on containers) to a Homelab
-Monitor Worker. It accepts no remote commands.
+Monitor Worker.
 
 ## Install
 
@@ -34,3 +33,12 @@ is never logged. Revoke or rotate it per host in the dashboard.
 
 The agent binaries in `homelab_monitor_agent/bin` are static Go builds of the
 Homelab Monitor agent for amd64 and arm64.
+
+
+## Container management
+
+Set **Management** to on under **Configuration**, save, and restart the add-on.
+The option defaults to off. Management requires `docker_api` and Protection
+mode off, as Docker monitoring does. It exposes only `container.*` actions
+through the Docker socket. Supervisor add-on lifecycle actions would require the
+manager role and are unsupported.

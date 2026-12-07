@@ -1,5 +1,5 @@
 name: Homelab Monitor Agent
-version: "0.1.2"
+version: "0.1.4"
 slug: homelab_monitor_agent
 description: Report Home Assistant OS metrics, inventory, and logs to Homelab Monitor.
 arch: [aarch64, amd64]
@@ -13,8 +13,15 @@ docker_api: true
 hassio_api: true
 hassio_role: default
 apparmor: true
-options: {}
+options:
+  management: false
+  allow_privileged: false
+  protected_containers: []
 schema:
+  management: bool?
+  allow_privileged: bool?
+  protected_containers:
+    - str
   token: password
   host_id: 'match(^[a-z0-9][a-z0-9_-]{0,62}$)'
   worker_url: url

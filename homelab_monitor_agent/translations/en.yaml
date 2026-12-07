@@ -8,3 +8,12 @@ configuration:
   worker_url:
     name: Worker URL
     description: Base HTTPS URL of the Homelab Monitor Worker.
+  management:
+    name: Management
+    description: Allow container management through the Docker socket.
+  allow_privileged:
+    name: Allow host-equivalent recreation
+    description: Permit recreation of containers with host-equivalent Docker settings.
+  protected_containers:
+    name: Protected containers
+    description: Exact container names or image references to protect from disruptive actions.

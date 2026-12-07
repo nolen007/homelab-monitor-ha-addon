@@ -16,6 +16,10 @@ if ! worker_url=$(jq -er '.worker_url | strings | select(startswith("https://"))
     exit 1
 fi
 
+management=$(jq -c '.management == true' "$options")
+allow_privileged=$(jq -c '.allow_privileged == true' "$options")
+protected_containers=$(jq -c '.protected_containers // []' "$options")
+
 shopt -s nullglob
 journal_dir=/run/log/journal
 for journal in /var/log/journal/*/*.journal; do
@@ -37,9 +41,12 @@ trap 'rm -f -- "$token_tmp" "${config_tmp:-}"' EXIT
 config_tmp=$(mktemp /data/.config.XXXXXX)
 printf '%s\n' "$token" > "$token_tmp"
 unset token
-jq -n --arg host_id "$host_id" --arg worker_url "$worker_url" --arg journal_dir "$journal_dir" '{
+jq -n --argjson management "$management" --argjson allow_privileged "$allow_privileged" \
+    --argjson protected_containers "$protected_containers" --arg host_id "$host_id" \
+    --arg worker_url "$worker_url" --arg journal_dir "$journal_dir" '{
     mode: "haos", worker_url: $worker_url, host_id: $host_id,
-    token_file: "/data/token", management: false, container_logs: true,
+    token_file: "/data/token", management: $management, container_logs: true,
+    allow_privileged: $allow_privileged, protected_containers: $protected_containers,
     docker_socket: "/run/docker.sock", journal_dir: $journal_dir
 }' > "$config_tmp"
 mv -fT -- "$token_tmp" /data/token
